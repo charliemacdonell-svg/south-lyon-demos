@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charlie MacDonell Web Design | Local Business Website Demos — South Lyon, MI</title>
+  <meta name="description" content="Custom, mobile-first websites built for South Lyon and Oakland County businesses. Browse live demos for a restaurant, salon, HVAC contractor, and auto repair shop.">
+  <meta name="theme-color" content="#1b1713">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1713'/%3E%3Cpath d='M18 42V22h8.4c5.6 0 9.2 3.2 9.2 8s-3.6 8-9.2 8H24v4h-6zm6-9.2h2.2c2.4 0 3.8-1.2 3.8-2.8s-1.4-2.8-3.8-2.8H24v5.6zM38 42l8.4-20H53L44.6 42H38z' fill='%23e8c48a'/%3E%3C/svg%3E">
+  <link rel="preload" href="./south-lyon-kitchen-tap/assets/fraunces-normal-500-CKNOLCeG.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./south-lyon-kitchen-tap/assets/outfit-normal-400-Bc-8i84L.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: Fraunces;
+      src: url("./south-lyon-kitchen-tap/assets/fraunces-normal-500-CKNOLCeG.woff2") format("woff2");
+      font-weight: 500 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Fraunces;
+      src: url("./south-lyon-kitchen-tap/assets/fraunces-italic-500-BY_xkvmD.woff2") format("woff2");
+      font-weight: 500;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Outfit;
+      src: url("./south-lyon-kitchen-tap/assets/outfit-normal-400-Bc-8i84L.woff2") format("woff2");
+      font-weight: 400 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #1b1713;
+      --ink-soft: #4a433b;
+      --paper: #f6f1e8;
+      --paper-2: #efe6d8;
+      --card: #fffdf9;
+      --line: rgba(27, 23, 19, 0.1);
+      --copper: #b85a32;
+      --copper-deep: #8d3f20;
+      --gold: #c9a36a;
+      --shadow: 0 18px 40px rgba(27, 23, 19, 0.1);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(201, 163, 106, 0.22), transparent 55%),
+        radial-gradient(900px 420px at 100% 0%, rgba(184, 90, 50, 0.12), transparent 50%),
+        var(--paper);
+      font-family: Outfit, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 8px 12px;
+      border-radius: 8px;
+      z-index: 20;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header.site-header {
+      padding: 22px 0 8px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+    }
+    .brand-text strong {
+      display: block;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+    .brand-text span {
+      color: var(--ink-soft);
+      font-size: 0.86rem;
+    }
+    .header-cta {
+      display: none;
+      text-decoration: none;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    .hero {
+      padding: 42px 0 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 16px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.7);
+      color: var(--copper-deep);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 16px;
+      max-width: 18ch;
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2.15rem, 5.4vw, 3.7rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    .subhead {
+      margin: 0;
+      max-width: 42rem;
+      color: var(--ink-soft);
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    }
+
+    .demos {
+      padding: 18px 0 56px;
+    }
+    .section-label {
+      margin: 0 0 16px;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .card {
+      display: grid;
+      grid-template-rows: 210px auto;
+      overflow: hidden;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px rgba(27, 23, 19, 0.14);
+    }
+    .card:focus-visible {
+      outline: 3px solid var(--copper);
+      outline-offset: 3px;
+    }
+    .card-media {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper-2);
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 18px 18px 20px;
+    }
+    .card-kicker {
+      margin: 0 0 6px;
+      color: var(--copper-deep);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      margin: 0 0 14px;
+      color: var(--ink-soft);
+    }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .card-link span {
+      transition: transform 180ms ease;
+    }
+    .card:hover .card-link span,
+    .card:focus-visible .card-link span {
+      transform: translateX(4px);
+    }
+
+    footer.site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 36px;
+      color: var(--ink-soft);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 0;
+      align-items: center;
+    }
+    .footer-inner p {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 0;
+      align-items: baseline;
+    }
+    .footer-inner span,
+    .footer-inner a {
+      white-space: nowrap;
+    }
+    .footer-inner .sep {
+      padding: 0 0.55em;
+      color: #8a8074;
+    }
+    .footer-inner a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .footer-inner a:hover,
+    .footer-inner a:focus-visible {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 720px) {
+      .header-cta { display: inline-flex; }
+      .hero { padding: 64px 0 36px; }
+      .grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      .card { grid-template-rows: 240px auto; }
+    }
+
+    @media (min-width: 980px) {
+      .card { grid-template-rows: 260px auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, .card-link span { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#demos">Skip to demos</a>
+
+  <header class="site-header">
+    <div class="wrap brand-row">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">CM</span>
+        <span class="brand-text">
+          <strong>Charlie MacDonell Web Design</strong>
+          <span>South Lyon, MI</span>
+        </span>
+      </a>
+      <a class="header-cta" href="tel:+18102068182">Call (810) 206-8182</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">Portfolio hub</p>
+      <h1>Local Business Website Demos — South Lyon, MI</h1>
+      <p class="subhead">Custom, mobile-first websites built for South Lyon &amp; Oakland County businesses ($500 setup + $100/mo hosting &amp; updates)</p>
+    </section>
+
+    <section class="demos wrap" id="demos" aria-labelledby="demos-heading">
+      <p class="section-label" id="demos-heading">Four live demo sites. Open any card to walk through the full website.</p>
+      <div class="grid">
+        <a class="card" href="./south-lyon-kitchen-tap/">
+          <div class="card-media">
+            <img src="./south-lyon-kitchen-tap/assets/hero-EoTAC73K.jpg" alt="Taproom bar with chalkboard menus and a long row of draft taps" width="1800" height="1350">
+          </div>
+          <div class="card-body">
+            <p class="card-kicker">Restaurant &amp; Taproom</p>
+            <h2>South Lyon Kitchen &amp; Tap</h2>
+            <p>Seasonal plates, Michigan drafts, happy hour, and private events for a downtown taproom.</p>
+            <span class="card-link">View demo <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="card" href="./main-street-cuts/">
+          <div class="card-media">
+            <img src="./main-street-cuts/assets/images/hero-shop.jpg" alt="Barber shaping a client's haircut inside a brick-walled shop" width="1600" height="1067">
+          </div>
+          <div class="card-body">
+            <p class="card-kicker">Hair Salon &amp; Barbershop</p>
+            <h2>Main Street Cuts &amp; Style</h2>
+            <p>Cuts, color, fades, and beard work with walk-in friendly hours on East Lake Street.</p>
+            <span class="card-link">View demo <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="card" href="./huron-valley-hvac/">
+          <div class="card-media">
+            <img src="./huron-valley-hvac/assets/images/hero-technician.jpg" alt="Technician inspecting a residential air conditioner beside a home" width="1600" height="1067">
+          </div>
+          <div class="card-body">
+            <p class="card-kicker">HVAC Contractor</p>
+            <h2>Huron Valley Heating &amp; Cooling</h2>
+            <p>Furnace, AC, and emergency heating and cooling service across western Oakland County.</p>
+            <span class="card-link">View demo <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="card" href="./lyon-auto-care/">
+          <div class="card-media">
+            <img src="./lyon-auto-care/images/hero.jpg" alt="Technician inspecting a brake assembly on a lifted vehicle" width="1400" height="933">
+          </div>
+          <div class="card-body">
+            <p class="card-kicker">Auto Repair Shop</p>
+            <h2>Lyon Auto Care</h2>
+            <p>ASE-certified repair with upfront estimates, same-day service, and a written warranty.</p>
+            <span class="card-link">View demo <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>
+        <span>Charlie MacDonell</span><span class="sep" aria-hidden="true">•</span>
+        <span>South Lyon, MI</span><span class="sep" aria-hidden="true">•</span>
+        <a href="tel:+18102068182">(810) 206-8182</a><span class="sep" aria-hidden="true">•</span>
+        <a href="mailto:macdonellcharlie@gmail.com">macdonellcharlie@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
