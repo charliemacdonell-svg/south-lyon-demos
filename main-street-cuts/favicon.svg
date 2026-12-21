@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Main Street Cuts and Style">
+  <rect width="64" height="64" rx="14" fill="#1a1612"/>
+  <path d="M18 40c8-14 20-14 28 0" fill="none" stroke="#c4a574" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="5.2" fill="none" stroke="#f3eee4" stroke-width="2.2"/>
+  <circle cx="40" cy="24" r="5.2" fill="none" stroke="#f3eee4" stroke-width="2.2"/>
+  <path d="M27.5 27.5 36.5 38.5M36.5 27.5 27.5 38.5" fill="none" stroke="#f3eee4" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
